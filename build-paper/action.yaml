@@ -4,13 +4,26 @@
 name: build-paper
 description: build-paper
 
+inputs:
+  api_only:
+    description: only build paper-api, without applying patches or building the server
+    required: false
+    default: "false"
+
 runs:
   using: composite
   steps:
     - name: "gradle / apply patches"
+      if: ${{ inputs.api_only != 'true' }}
       shell: bash
       run: ./gradlew applyPatches --stacktrace
 
     - name: "gradle / build"
+      if: ${{ inputs.api_only != 'true' }}
       shell: bash
       run: ./gradlew build --stacktrace
+
+    - name: "gradle / build (api only)"
+      if: ${{ inputs.api_only == 'true' }}
+      shell: bash
+      run: ./gradlew :paper-api:build --stacktrace
