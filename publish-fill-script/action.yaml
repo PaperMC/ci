@@ -1,0 +1,45 @@
+# Only for older branches that cannot run fill-gradle due to its Gradle requirement.
+# Requires BUILD_NUMBER and BUILD_STARTED_AT in the env.
+
+name: publish-fill-script
+description: publish-fill-script
+
+inputs:
+  fill_api_url:
+    description: fill api url
+    required: true
+  fill_api_key:
+    description: fill api key
+    required: true
+  project:
+    description: fill project
+    required: false
+    default: paper
+  family:
+    description: version family, e.g. 1.20
+    required: true
+  version:
+    description: version, e.g. 1.20.6
+    required: true
+  file:
+    description: path or glob matching exactly one jar
+    required: true
+  channel:
+    description: build channel
+    required: false
+    default: STABLE
+
+runs:
+  using: composite
+  steps:
+    - name: "fill / publish"
+      shell: bash
+      env:
+        FILL_API_KEY: ${{ inputs.fill_api_key }}
+        FILL_API_URL: ${{ inputs.fill_api_url }}
+        FILL_PROJECT: ${{ inputs.project }}
+        FILL_FAMILY: ${{ inputs.family }}
+        FILL_VERSION: ${{ inputs.version }}
+        FILL_FILE: ${{ inputs.file }}
+        FILL_CHANNEL: ${{ inputs.channel }}
+      run: bash "$GITHUB_ACTION_PATH/publish-fill.sh" "$FILL_PROJECT" "$FILL_FAMILY" "$FILL_VERSION" "$FILL_FILE" "$FILL_CHANNEL"
