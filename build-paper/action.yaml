@@ -13,10 +13,10 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: "gradle / apply patches"
+    - name: "apply patches"
       if: ${{ inputs.api_only != 'true' }}
       shell: bash
-      run: ./gradlew applyPatches --stacktrace
+      run: ./papercutw apply
 
     - name: "gradle / build"
       if: ${{ inputs.api_only != 'true' }}

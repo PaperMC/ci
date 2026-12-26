@@ -7,9 +7,9 @@ description: build-folia
 runs:
   using: composite
   steps:
-    - name: "gradle / apply patches"
+    - name: "apply patches"
       shell: bash
-      run: ./gradlew applyAllPatches --stacktrace
+      run: ./papercutw apply
 
     - name: "gradle / build"
       shell: bash
