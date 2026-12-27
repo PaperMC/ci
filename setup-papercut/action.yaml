@@ -1,0 +1,12 @@
+# https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action
+
+name: setup-papercut
+description: setup-papercut
+
+runs:
+  using: composite
+  steps:
+    - name: "namespace / papercut cache"
+      uses: namespacelabs/nscloud-cache-action@1124a6f3ce44e5cf84cc22111530961f4d2a15f9 # v1.7.0
+      with:
+        path: ~/.cache/papercut
